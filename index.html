@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabian Diafa — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+:root{--bg:#0a0e1a;--bg2:#111827;--card:#162032;--border:#1e2d45;--sky:#38bdf8;--sky2:#0ea5e9;--sky-glow:rgba(56,189,248,.15);--text:#e2e8f0;--muted:#94a3b8;--dark:#0f172a}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ===== HEADER ===== */
+.header{position:fixed;top:0;left:0;width:100%;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,26,.85);backdrop-filter:blur(16px);z-index:100;border-bottom:1px solid rgba(56,189,248,.06);transition:all .4s}
+    .header.scrolled{padding:14px 8%;background:rgba(10,14,26,.95);border-bottom-color:rgba(56,189,248,.12)}
+    .logo{font-size:26px;color:white;text-decoration:none;font-weight:800;letter-spacing:-.5px}
+    .logo span{color:var(--sky)}
+.navbar{display:flex;align-items:center;gap:6px}
+.navbar a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 16px;border-radius:8px;transition:all .3s;font-weight:500;position:relative}
+.navbar a:hover{color:var(--sky);background:rgba(56,189,248,.06)}
+.navbar a.active{color:var(--sky);background:rgba(56,189,248,.1)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;padding:6px}
+.mobile-menu{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--bg2);z-index:200;padding:80px 30px 30px;transition:right .4s cubic-bezier(.25,.8,.25,1);border-left:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.mobile-menu.open{right:0}
+.mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:199;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile-overlay.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-size:16px;color:var(--muted);text-decoration:none;padding:14px 18px;border-radius:12px;transition:all .25s;font-weight:500;display:flex;align-items:center;gap:12px}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--sky);background:rgba(56,189,248,.08)}
+.mobile-close{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;transition:all .2s}
+.mobile-close:hover{color:var(--sky);transform:rotate(90deg)}
+
+/* ===== SECTIONS ===== */
+.section{display:none;min-height:100vh;opacity:0;transform:translateY(30px);transition:opacity .5s ease,transform .5s ease}
+.section.active{display:block;opacity:1;transform:none}
+
+/* ===== HOME ===== */
+.home{min-height:100vh;display:none;padding:120px 8% 60px;position:relative;overflow:hidden}
+.home.active{display:flex;align-items:center;justify-content:space-between;gap:60px}
+.home.active{opacity:1;transform:none}
+.home-glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,var(--sky-glow),transparent 70%);top:10%;right:-5%;pointer-events:none;animation:glowPulse 6s ease-in-out infinite}
+.home-glow2{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(56,189,248,.06),transparent 70%);bottom:10%;left:-3%;pointer-events:none;animation:glowPulse 8s ease-in-out infinite reverse}
+@keyframes glowPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.home-content{max-width:580px;position:relative;z-index:2;animation:fadeSlideUp .8s ease}
+.home-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.15);padding:6px 16px;border-radius:50px;font-size:12px;color:var(--sky);font-weight:600;margin-bottom:20px;letter-spacing:.5px}
+.home-tag i{font-size:6px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.home-content h1{font-size:clamp(38px,6vw,58px);font-weight:800;line-height:1.15;margin-bottom:8px;letter-spacing:-.5px}
+.home-content h1 span{color:var(--sky)}
+.home-content .typing{font-size:clamp(18px,3vw,24px);color:var(--sky);margin-bottom:18px;font-weight:600;min-height:36px}
+.home-content .typing .cursor{display:inline-block;width:2px;height:1em;background:var(--sky);margin-left:3px;animation:blinkCursor .8s infinite;vertical-align:text-bottom}
+@keyframes blinkCursor{0%,100%{opacity:1}50%{opacity:0}}
+.home-content p{font-size:15px;line-height:1.85;color:var(--muted);margin-bottom:30px}
+.btn-box{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px;transition:all .35s;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1));opacity:0;transition:opacity .3s}
+.btn:hover::before{opacity:1}
+.primary{background:var(--sky);color:var(--dark);box-shadow:0 4px 20px rgba(56,189,248,.25)}
+.primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(56,189,248,.35)}
+.secondary{border:1.5px solid rgba(56,189,248,.4);color:var(--sky);background:transparent}
+.secondary:hover{background:rgba(56,189,248,.08);transform:translateY(-3px);border-color:var(--sky)}
+.social-icons{margin-top:30px;display:flex;gap:12px}
+.social-icons a{width:44px;height:44px;background:var(--card);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:20px;transition:all .3s}
+.social-icons a:hover{background:var(--sky);color:var(--dark);border-color:var(--sky);transform:translateY(-4px) scale(1.05);box-shadow:0 6px 20px rgba(56,189,248,.3)}
+.home-img{position:relative;z-index:2;animation:floatImg 5s ease-in-out infinite;flex-shrink:0}
+@keyframes floatImg{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+.home-img img{width:clamp(260px,30vw,370px);border-radius:24px;border:3px solid rgba(56,189,248,.3);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px var(--sky-glow);transition:border-color .3s}
+.home-img:hover img{border-color:rgba(56,189,248,.6)}
+.home-img .img-ring{position:absolute;inset:-12px;border:2px dashed rgba(56,189,248,.12);border-radius:28px;animation:spinSlow 20s linear infinite;pointer-events:none}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* ===== ABOUT ===== */
+.about{min-height:100vh;padding:120px 8% 60px;display:none}
+.about.active{display:block;opacity:1;transform:none}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center;margin-top:40px}
+.about-img-wrap{position:relative;display:flex;justify-content:center}
+.about-img-wrap img{width:280px;border-radius:20px;border:3px solid rgba(56,189,248,.25);box-shadow:0 15px 50px rgba(0,0,0,.3)}
+.about-img-bg{position:absolute;width:320px;height:320px;background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(56,189,248,.02));border-radius:24px;top:-20px;right:-20px;z-index:-1}
+.about-text h2{font-size:clamp(26px,4vw,36px);font-weight:800;margin-bottom:6px}
+.about-text h2 span{color:var(--sky)}
+.about-text .subtitle{color:var(--sky);font-size:14px;font-weight:600;margin-bottom:20px;letter-spacing:.5px}
+.about-text p{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:20px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:all .3s}
+.stat-card:hover{border-color:rgba(56,189,248,.3);transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.stat-card .num{font-size:28px;font-weight:800;color:var(--sky);line-height:1}
+.stat-card .label{font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+
+/* ===== SKILLS ===== */
+.skills{min-height:100vh;padding:120px 8% 60px;display:none}
+.skills.active{display:block;opacity:1;transform:none}
+.skills-header{text-align:center;margin-bottom:50px}
+.skills-header h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+.skills-header h2 span{color:var(--sky)}
+.skills-header p{color:var(--muted);font-size:14px;margin-top:8px}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;transition:all .4s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--sky2));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover{border-color:rgba(56,189,248,.25);transform:translateY(-6px);box-shadow:0 12px 35px rgba(0,0,0,.25)}
+.skill-icon{width:50px;height:50px;background:rgba(56,189,248,.08);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--sky);margin-bottom:16px;transition:all .3s}
+.skill-card:hover .skill-icon{background:var(--sky);color:var(--dark);transform:scale(1.05)}
+.skill-card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.skill-card p{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.skill-bar-wrap{height:6px;background:var(--bg);border-radius:10px;overflow:hidden}
+.skill-bar{height:100%;background:linear-gradient(90deg,var(--sky),var(--sky2));border-radius:10px;transition:width 1.2s cubic-bezier(.25,.8,.25,1);width:0}
+.skill-card:hover .skill-bar{width:var(--level)}
+
+/* ===== PROJECTS ===== */
+.projects{min-height:100vh;padding:120px 8% 60px;display:none}
+.projects.active{display:block;opacity:1;transform:none}
+.projects-header{text-align:center;margin-bottom:50px}
+.projects-header h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+.projects-header h2 span{color:var(--sky)}
+.projects-header p{color:var(--muted);font-size:14px;margin-top:8px}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .4s}
+.project-card:hover{border-color:rgba(56,189,248,.3);transform:translateY(-8px);box-shadow:0 16px 45px rgba(0,0,0,.3)}
+.project-preview{height:180px;background:linear-gradient(135deg,var(--card),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:48px;color:rgba(56,189,248,.3);position:relative;overflow:hidden}
+.project-preview::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,var(--card));pointer-events:none}
+.project-card:hover .project-preview{background:linear-gradient(135deg,rgba(56,189,248,.05),var(--bg2))}
+.project-body{padding:22px}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.project-tags span{font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;background:rgba(56,189,248,.08);color:var(--sky);letter-spacing:.3px}
+.project-body h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.project-body p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sky);text-decoration:none;font-weight:600;transition:all .25s}
+.project-link:hover{gap:10px}
+.project-link i{font-size:16px;transition:transform .25s}
+.project-link:hover i{transform:translateX(4px)}
+
+/* ===== CONTACT ===== */
+.contact{min-height:100vh;padding:120px 8% 60px;display:none}
+.contact.active{display:block;opacity:1;transform:none}
+.contact-header{text-align:center;margin-bottom:50px}
+.contact-header h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+.contact-header h2 span{color:var(--sky)}
+.contact-header p{color:var(--muted);font-size:14px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;max-width:900px;margin:0 auto}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.info-card{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;transition:all .3s}
+.info-card:hover{border-color:rgba(56,189,248,.25);transform:translateX(6px)}
+.info-icon{width:46px;height:46px;background:rgba(56,189,248,.08);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--sky);font-size:20px;flex-shrink:0;transition:all .3s}
+.info-card:hover .info-icon{background:var(--sky);color:var(--dark)}
+.info-text h4{font-size:13px;font-weight:700;margin-bottom:2px}
+.info-text p{font-size:12px;color:var(--muted)}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+.form-input{width:100%;padding:12px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;font-family:'Poppins';outline:none;transition:all .3s}
+.form-input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.08)}
+.form-input::placeholder{color:rgba(148,163,184,.5)}
+textarea.form-input{min-height:120px;resize:vertical}
+.form-submit{width:100%;padding:14px;background:var(--sky);color:var(--dark);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins';transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.form-submit:hover{background:var(--sky2);transform:translateY(-2px);box-shadow:0 8px 25px rgba(56,189,248,.25)}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid rgba(56,189,248,.3);color:var(--text);padding:14px 28px;border-radius:14px;font-size:13px;font-weight:600;z-index:300;transition:transform .4s cubic-bezier(.25,.8,.25,1);display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast i{color:var(--sky);font-size:18px}
+
+/* ===== FOOTER ===== */
+.footer{text-align:center;padding:30px 8%;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+.footer a{color:var(--sky);text-decoration:none}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .home.active{flex-direction:column-reverse;text-align:center;padding:110px 6% 40px;gap:30px}
+    .btn-box{justify-content:center}
+    .social-icons{justify-content:center}
+    .home-content{max-width:100%}
+    .home-content h1{font-size:clamp(32px,7vw,44px)}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .about-img-wrap{order:-1}
+    .contact-grid{grid-template-columns:1fr}
+    .navbar{display:none}
+    .hamburger{display:block}
+    .project-grid{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+    .stats-row{grid-template-columns:1fr}
+    .skills-grid{grid-template-columns:1fr}
+    .home-img img{width:220px}
+    .about-img-wrap img{width:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <a href="#" class="logo" onclick="showSection('home')">Fabian<span>.</span></a>
+    <nav class="navbar" id="navbar">
+        <a href="#" class="active" data-section="home" onclick="showSection('home')">Home</a>
+        <a href="#" data-section="about" onclick="showSection('about')">About</a>
+        <a href="#" data-section="skills" onclick="showSection('skills')">Skills</a>
+        <a href="#" data-section="projects" onclick="showSection('projects')">Projects</a>
+        <a href="#" data-section="contact" onclick="showSection('contact')">Contact</a>
+    </nav>
+    <button class="hamburger" onclick="openMobile()"><i class='bx bx-menu'></i></button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMobile()"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMobile()"><i class='bx bx-x'></i></button>
+    <a href="#" class="active" data-section="home" onclick="showSection('home');closeMobile()"><i class='bx bx-home'></i> Home</a>
+    <a href="#" data-section="about" onclick="showSection('about');closeMobile()"><i class='bx bx-user'></i> About</a>
+    <a href="#" data-section="skills" onclick="showSection('skills');closeMobile()"><i class='bx bx-code-alt'></i> Skills</a>
+    <a href="#" data-section="projects" onclick="showSection('projects');closeMobile()"><i class='bx bx-briefcase'></i> Projects</a>
+    <a href="#" data-section="contact" onclick="showSection('contact');closeMobile()"><i class='bx bx-envelope'></i> Contact</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<section class="home active" id="sec-home">
+    <div class="home-glow"></div>
+    <div class="home-glow2"></div>
+    <div class="home-content">
+        <div class="home-tag"><i class='bx bxs-circle'></i> AVAILABLE FOR WORK</div>
+        <h1>Hi, I'm<br><span>Fabian Diafa</span></h1>
+        <div class="typing"><span id="typingText"></span><span class="cursor"></span></div>
+        <p>Saya adalah pelajar yang tertarik pada dunia teknologi dan pengembangan website. Saya suka membuat tampilan web modern, responsif, dan nyaman dilihat. Tujuan saya adalah terus berkembang sebagai developer.</p>
+        <div class="btn-box">
+            <a href="#" class="btn primary" onclick="showSection('contact')"><i class='bx bx-download'></i> Download CV</a>
+            <a href="#" class="btn secondary" onclick="showSection('contact')"><i class='bx bx-chat'></i> Contact Me</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class='bx bxl-instagram'></i></a>
+            <a href="#"><i class='bx bxl-github'></i></a>
+            <a href="#"><i class='bx bxl-linkedin'></i></a>
+            <a href="#"><i class='bx bxl-youtube'></i></a>
+        </div>
+    </div>
+    <div class="home-img">
+        <div class="img-ring"></div>
+        <img src="c:\Users\SRMA24KDR032\Downloads\foto\foto smp.jpg" alt="Fabian Diafa">
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="sec-about">
+    <div class="about-grid">
+        <div class="about-img-wrap">
+            <div class="about-img-bg"></div>
+            <img src="c:\Users\SRMA24KDR032\Downloads\foto\foto teman.jpg" alt="Fabian Diafa">
+        </div>
+        <div class="about-text">
+            <p class="subtitle">GET TO KNOW ME</p>
+            <h2>About <span>Me</span></h2>
+            <p>Saya Fabian Diafa, seorang pelajar yang memiliki ketertarikan besar di bidang teknologi, khususnya pengembangan web. Perjalanan saya dimulai dari rasa penasaran yang sederhana — bagaimana website bisa terlihat begitu menarik dan interaktif.</p>
+            <p>Dari situ, saya mulai belajar HTML, CSS, dan JavaScript secara otodidak. Setiap hari saya mencoba hal baru, bereksperimen dengan desain, dan membangun proyek-proyek kecil yang membantu saya memahami bagaimana web bekerja dari dalam.</p>
+            <p>Saya percaya bahwa belajar adalah proses yang tidak pernah berhenti, dan setiap baris kode yang saya tulis membawa saya selangkah lebih dekat dengan tujuan saya — menjadi seorang frontend developer yang mampu menciptakan pengalaman digital yang bermakna.</p>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="num">3+</div>
+                    <div class="label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num">5+</div>
+                    <div class="label">Tech Stack</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num">1+</div>
+                    <div class="label">Tahun Belajar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="skills" id="sec-skills">
+    <div class="skills-header">
+        <h2>My <span>Skills</span></h2>
+        <p>Teknologi yang saya pelajari dan gunakan dalam pengembangan web</p>
+    </div>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-icon"><i class='bx bxl-html5'></i></div>
+            <h3>HTML</h3>
+            <p>Struktur semantik, aksesibilitas, dan best practices untuk membangun fondasi website yang solid.</p>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--level:85%"></div></div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon"><i class='bx bxl-css3'></i></div>
+            <h3>CSS</h3>
+            <p>Flexbox, Grid, animasi, responsive design, dan teknik styling modern untuk tampilan yang menarik.</p>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--level:80%"></div></div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon"><i class='bx bxl-javascript'></i></div>
+            <h3>JavaScript</h3>
+            <p>DOM manipulation, event handling, logika pemrograman, dan interaktivitas halaman web.</p>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--level:60%"></div></div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon"><i class='bx bxl-figma'></i></div>
+            <h3>Figma</h3>
+            <p>Desain UI/UX, prototyping, dan membuat design system yang konsisten untuk proyek web.</p>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--level:65%"></div></div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon"><i class='bx bxl-git'></i></div>
+            <h3>Git & GitHub</h3>
+            <p>Version control, kolaborasi kode, dan mengelola repository proyek secara profesional.</p>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--level:55%"></div></div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon"><i class='bx bx-devices'></i></div>
+            <h3>Responsive Design</h3>
+            <p>Membuat website yang tampil sempurna di semua ukuran layar, dari mobile hingga desktop.</p>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--level:78%"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="projects" id="sec-projects">
+    <div class="projects-header">
+        <h2>My <span>Projects</span></h2>
+        <p>Beberapa proyek yang telah saya buat selama perjalanan belajar saya</p>
+    </div>
+    <div class="project-grid">
+        <div class="project-card">
+            <div class="c:\Users\SRMA24KDR032\Pictures\Screenshots\portofolio.png"><i class='bx bx-globe'></i></div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span>HTML</span><span>CSS</span><span>Responsive</span>
+                </div>
+                <h3>Portfolio Website</h3>
+                <p>Website portfolio personal dengan desain modern, animasi halus, dan tampilan yang responsif di semua perangkat.</p>
+                <a href="#" class="project-link">Lihat Detail <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-preview"><i class='bx bx-school'></i></div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span>HTML</span><span>CSS</span><span>Grid Layout</span>
+                </div>
+                <h3>School Website</h3>
+                <p>Project website sekolah dengan desain profesional, layout grid yang rapi, dan informasi yang terstruktur.</p>
+                <a href="#" class="project-link">Lihat Detail <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-preview"><i class='bx bx-lock-alt'></i></div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span>HTML</span><span>CSS</span><span>Glassmorphism</span>
+                </div>
+                <h3>Login Form</h3>
+                <p>Tampilan login modern dengan efek glassmorphism, animasi transisi, dan input field yang interaktif.</p>
+                <a href="#" class="project-link">Lihat Detail <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="sec-contact">
+    <div class="contact-header">
+        <h2>Get In <span>Touch</span></h2>
+        <p>Punya pertanyaan atau ingin bekerja sama? Jangan ragu untuk menghubungi saya</p>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="info-card">
+                <div class="info-icon"><i class='bx bx-envelope'></i></div>
+                <div class="info-text">
+                    <h4>Email</h4>
+                    <p>dafafabiandiafa@email.com</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class='bx bx-map'></i></div>
+                <div class="info-text">
+                    <h4>Lokasi</h4>
+                    <p>Mangu Rt/Rw 007/003, Mangu, Kapi, Kec. Kunjang, Kabupaten Kediri, Jawa Timur 64156</kab></p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class='bx bxl-instagram'></i></div>
+                <div class="info-text">
+                    <h4>Instagram</h4>
+                    <p>@fabian.diafa</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class='bx bxl-github'></i></div>
+                <div class="info-text">
+                    <h4>GitHub</h4>
+                    <p>github.com/dafafabiandiafa</p>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form">
+            <div class="form-group">
+                <label>NAMA</label>
+                <input class="form-input" type="text" placeholder="Masukkan nama lengkap" id="formName">
+            </div>
+            <div class="form-group">
+                <label>EMAIL</label>
+                <input class="form-input" type="email" placeholder="Masukkan email" id="formEmail">
+            </div>
+            <div class="form-group">
+                <label>PESAN</label>
+                <textarea class="form-input" placeholder="Tulis pesan kamu di sini..." id="formMsg"></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()"><i class='bx bx-send'></i> Kirim Pesan</button>
+        </div>
+    </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class='bx bx-check-circle'></i><span id="toastMsg"></span></div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>&copy; 2026 <a href="#">Fabian Diafa</a>. Built with passion & code.</p>
+</div>
+
+<script>
+// ===== SECTION NAVIGATION =====
+function showSection(id) {
+    // Hide all sections
+    document.querySelectorAll('.home, .about, .skills, .projects, .contact').forEach(s => {
+        s.classList.remove('active');
+    });
+    // Show target
+    let target = document.getElementById('sec-' + id);
+    if (target) {
+        // Small delay for animation
+        setTimeout(() => {
+            target.classList.add('active');
+            target.style.opacity = '0';
+            target.style.transform = 'translateY(30px)';
+            requestAnimationFrame(() => {
+                target.style.opacity = '1';
+                target.style.transform = 'none';
+            });
+        }, 50);
+    }
+    // Update nav active states
+    document.querySelectorAll('.navbar a, .mobile-menu a').forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('data-section') === id) a.classList.add('active');
+    });
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== MOBILE MENU =====
+function openMobile() {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.getElementById('mobileOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// ===== HEADER SCROLL EFFECT =====
+window.addEventListener('scroll', () => {
+    let h = document.getElementById('header');
+    if (window.scrollY > 50) h.classList.add('scrolled');
+    else h.classList.remove('scrolled');
+});
+
+// ===== TYPING EFFECT =====
+const typingWords = [
+    'HTML & CSS Learner'
+];
+let wordIdx = 0, charIdx = 0, isDeleting = false;
+const typingEl = document.getElementById('typingText');
+
+// ===== SKILL BAR ANIMATION =====
+let skillsAnimated = false;
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !skillsAnimated) {
+            skillsAnimated = true;
+            document.querySelectorAll('.skill-bar').forEach(bar => {
+                bar.style.width = bar.style.getPropertyValue('--level');
+            });
+        }
+    });
+}, { threshold: 0.3 });
+
+let skillsSection = document.getElementById('sec-skills');
+if (skillsSection) observer.observe(skillsSection);
+
+// ===== CONTACT FORM =====
+function submitForm() {
+    let name = document.getElementById('formName').value.trim();
+    let email = document.getElementById('formEmail').value.trim();
+    let msg = document.getElementById('formMsg').value.trim();
+    if (!name) { showToast('Nama tidak boleh kosong!'); return; }
+    if (!email) { showToast('Email tidak boleh kosong!'); return; }
+    if (!msg) { showToast('Pesan tidak boleh kosong!'); return; }
+    showToast('Pesan berhasil dikirim, ' + name + '!');
+    document.getElementById('formName').value = '';
+    document.getElementById('formEmail').value = '';
+    document.getElementById('formMsg').value = '';
+}
+
+function showToast(message) {
+    let toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===== INITIAL ANIMATION TRIGGER =====
+document.addEventListener('DOMContentLoaded', () => {
+    let home = document.getElementById('sec-home');
+    home.style.opacity = '0';
+    home.style.transform = 'translateY(30px)';
+    setTimeout(() => {
+        home.style.opacity = '1';
+        home.style.transform = 'none';
+    }, 200);
+});
+</script>
+</body>
+</html>
